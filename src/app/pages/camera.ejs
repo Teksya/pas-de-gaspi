@@ -1,0 +1,11 @@
+<%# La caméra du scanner : composant Alpine (resources/js/components/barcode-scanner.js) et boutons natifs de Navette. %>
+<div x-load x-load-src="<%= src %>" x-data="barcodeScanner({ wire: $wire })" class="flex flex-col gap-3">
+    <video x-ref="video" playsinline muted x-show="active" style="width:100%;max-width:520px;border-radius:0.5rem;background:#000"></video>
+    <x-callout x-show="error" heading="Caméra indisponible" icon="o-exclamation-triangle" color="warning">
+        <span x-text="error"></span>
+    </x-callout>
+    <div>
+        <x-button icon="o-camera" x-show="!active" @click="start(true)">Démarrer la caméra</x-button>
+        <x-button icon="o-stop-circle" color="gray" outlined x-show="active" @click="stop(true)">Arrêter la caméra</x-button>
+    </div>
+</div>
