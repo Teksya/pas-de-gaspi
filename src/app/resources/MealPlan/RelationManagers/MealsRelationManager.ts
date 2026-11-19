@@ -1,3 +1,4 @@
+import { liste } from '../../../json.ts';
 import { Action } from '@navette-js/actions';
 import { ObjectionAdapter, type DataAdapter } from '@navette-js/database';
 import { Notification, RelationManager } from '@navette-js/panels';
@@ -9,7 +10,6 @@ import { MealItemResource } from '../../MealItemResource.ts';
 import { cuisiner } from '../../../../services/recettes.ts';
 import { formater } from '../../../../services/stock.ts';
 
-const liste = (json: string | null): any[] => { try { return JSON.parse(json ?? '[]'); } catch { return []; } };
 
 // Les repas du menu, un par ligne.
 export class MealsRelationManager extends RelationManager {

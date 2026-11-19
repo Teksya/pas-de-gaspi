@@ -1,3 +1,4 @@
+import { liste } from '../../json.ts';
 import { Action } from '@navette-js/actions';
 import { Step, Wizard } from '@navette-js/forms';
 import { InteractsWithRecord, Notification, Page } from '@navette-js/panels';
@@ -9,7 +10,6 @@ import { MealItem } from '../../../models/MealItem.ts';
 import { cuisiner, decouperConseils, detaillerRecette, expliquer, MODELE, type Recette } from '../../../services/recettes.ts';
 import { db } from '../../../database.ts';
 
-const liste = (json: string | null): any[] => { try { return JSON.parse(json ?? '[]'); } catch { return []; } };
 
 /** Lit un texte à voix haute avec la synthèse vocale du navigateur (en français). */
 const parler = (texte: string) =>

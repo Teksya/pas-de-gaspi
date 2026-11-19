@@ -1,7 +1,6 @@
+import { now } from '../horodatage.ts';
 import { Model } from '@navette-js/database';
 import { Moment, Preference } from '../enums.ts';
-
-const now = () => new Date().toISOString().slice(0, 19).replace('T', ' ');
 
 export class MealItem extends Model {
     static tableName = 'meal_items';
@@ -21,8 +20,10 @@ export class MealItem extends Model {
     declare recette: string | null;
     declare preference: string | null;
     declare fait: number | boolean;
-    $beforeInsert(): void { (this as any).created_at = (this as any).updated_at = now(); }
-    $beforeUpdate(): void { (this as any).updated_at = now(); }
+    declare created_at: string;
+    declare updated_at: string;
+    $beforeInsert(): void { this.created_at = this.updated_at = now(); }
+    $beforeUpdate(): void { this.updated_at = now(); }
     $formatDatabaseJson(json: Record<string, unknown>) {
         const out = super.$formatDatabaseJson(json);
         if (typeof out.fait === 'boolean') out.fait = out.fait ? 1 : 0;

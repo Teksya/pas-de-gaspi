@@ -1,6 +1,7 @@
 {
   "name": "pas-de-gaspi",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "dev": "node --env-file=.env --watch src/server.ts",

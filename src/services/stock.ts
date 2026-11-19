@@ -1,9 +1,9 @@
 // Règles du stock : entrées, sorties partielles (premier périmé, premier sorti) et historique.
+import { now } from '../horodatage.ts';
 import { db } from '../database.ts';
 
 export type Sortie = { retire: number; manque: number; lots: number };
 
-const now = () => new Date().toISOString().slice(0, 19).replace('T', ' ');
 const arrondi = (n: number) => Math.round(n * 1000) / 1000;
 
 /** Ajoute un lot au stock. Si un lot identique (même date et même endroit) existe déjà, on l'additionne. */
